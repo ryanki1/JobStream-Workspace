@@ -13,6 +13,7 @@ export type { RegisterRequest } from './lib/generated/models/RegisterRequest.js'
 export type { PasswordResetRequest } from './lib/generated/models/PasswordResetRequest.js';
 export type { PasswordResetConfirm } from './lib/generated/models/PasswordResetConfirm.js';
 export type { UserRole } from './lib/generated/models/UserRole.js';
+export { USER_ROLES } from './lib/generated/models/user-role.const.js';
 export type { VerifyEmailRequest } from './lib/generated/models/VerifyEmailRequest.js';
 export type { VerifyEmailResponse } from './lib/generated/models/VerifyEmailResponse.js';
 export type { StartRegistrationRequest } from './lib/generated/models/StartRegistrationRequest.js';

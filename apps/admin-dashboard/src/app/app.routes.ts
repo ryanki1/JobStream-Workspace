@@ -9,7 +9,6 @@ import { AdminStatisticsComponent } from './components/admin-statistics.componen
 export const appRoutes: Route[] = [
   {
     path: 'admin',
-    pathMatch: 'full',
     children: [
       {
         path: 'login',
@@ -20,10 +19,11 @@ export const appRoutes: Route[] = [
         path: 'statistics',
         component: AdminStatisticsComponent,
         canActivate: [authGuard],
-        title: 'Admin - JobStream - Statistics'
+        title: 'Admin - JobStream - Statistics',
+        pathMatch: 'full'
       },
       {
-        path: 'admin-list',
+        path: 'list',
         component: RegistrationListComponent,
         canActivate: [authGuard],
         title: 'Admin - JobStream'

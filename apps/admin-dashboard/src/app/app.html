@@ -1,15 +1,19 @@
 @if (showAdminLayout) {
   <div class="admin-container">
     <div class="left-panel">
+      {{ currentUrl }}
       @switch (currentUrl) {
-        @case ('/admin-list') {
+        @case ('/admin/statistics') {
+          <app-admin-statistics>
+          </app-admin-statistics>
+        }
+        @case ('/admin/list') {
           <app-registration-list
             (registrationSelected)="onRegistrationSelected($event)">
           </app-registration-list>
         }
         @default {
-          <app-admin-statistics>
-          </app-admin-statistics>
+          <lib-login></lib-login>
         }
       }
     </div>

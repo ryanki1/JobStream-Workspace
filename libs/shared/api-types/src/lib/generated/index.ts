@@ -39,6 +39,7 @@ export type { UpdateCompanyDetailsResponse } from './models/UpdateCompanyDetails
 export type { UpdateJobPostingRequest } from './models/UpdateJobPostingRequest.js';
 export type { UploadDocumentResponse } from './models/UploadDocumentResponse.js';
 export type { UserRole } from './models/UserRole.js';
+export { USER_ROLES } from './models/user-role.const';
 export type { VerifyEmailRequest } from './models/VerifyEmailRequest.js';
 export type { VerifyEmailResponse } from './models/VerifyEmailResponse.js';
 

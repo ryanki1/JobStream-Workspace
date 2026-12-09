@@ -1,7 +1,8 @@
 import { Route } from '@angular/router';
 import { JobListComponent } from './components/job-list/job-list.component';
 import { CreateJobComponent } from './components/create-job/create-job.component';
-import { LoginCompanyComponent } from './components/login/login-company.component';
+import { LoginComponent } from '@jobstream-workspace/shared-ui';
+import { USER_ROLES } from 'node_modules/@jobstream-workspace/api-types/src/lib/generated';
 
 export const appRoutes: Route[] = [
   {
@@ -20,8 +21,11 @@ export const appRoutes: Route[] = [
       },
       {
         path: 'login', // TODO [kr] to move to own candidate app & candidate routes
-        component: LoginCompanyComponent,
+        component: LoginComponent,
         title: 'Company Login - JobStream',
+        data: {
+          role: USER_ROLES.Company
+        },
         pathMatch: 'full',
       },
       {

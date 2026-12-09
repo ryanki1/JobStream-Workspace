@@ -1,13 +1,14 @@
-import { Component, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { Router, RouterModule, NavigationEnd } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { RegistrationListComponent } from './components/registration-list.component';
 import { CompanyDetailComponent } from './components/company-detail.component';
 import { AdminStatisticsComponent } from "./components/admin-statistics.component";
+import { LoginComponent } from "@jobstream-workspace/shared-ui";
 
 @Component({
-  imports: [CommonModule, RouterModule, RegistrationListComponent, CompanyDetailComponent, AdminStatisticsComponent],
+  imports: [CommonModule, RouterModule, RegistrationListComponent, CompanyDetailComponent, AdminStatisticsComponent, LoginComponent],
   standalone: true,
   selector: 'app-root',
   templateUrl: './app.html',
@@ -18,7 +19,7 @@ export class App implements OnInit {
   showAdminLayout = true;
   currentUrl = '';
 
-  constructor(private router: Router) {}
+  private router = inject(Router)
 
   ngOnInit() {
     // Check current route on init

@@ -2,6 +2,7 @@ import { Component, inject, OnInit, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AuthCandidateService } from '@jobstream-workspace/shared-ui';
 
+// TODO [kr] Belongs to Freelancer logon app
 @Component({
   selector: 'app-login',
   standalone: true,
