@@ -1,25 +1,22 @@
 # JobStream Workspace
 
-**Nx Monorepo** for the JobStream project with Angular Frontend, .NET API and Python ML Service.
+JobStream is a platform that connects companies with freelancers. Companies register, post job listings, and hire vetted freelancers. An admin team reviews company registrations using an ML-assisted verification process before granting access. Freelancers can browse and apply for jobs through a public job board.
+
+**Nx Monorepo** with Angular Frontend, .NET 10 API and Python ML Service.
 
 <a alt="Nx logo" href="https://nx.dev" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/nrwl/nx/master/images/nx-logo.png" width="45"></a>
 
 ## 🏗️ Structure
 
-```
-jobstream-workspace/
-├── apps/
-│   ├── admin-dashboard/         # Angular Admin Dashboard (Port 4200)
-│   ├── company-dashboard/       # Angular Company Dashboard (Port 4201)
-│   ├── api/                     # .NET 10 API (Port 5252)
-│   └── ml-service/              # Python ML Service (Port 8000)
-├── libs/
-│   ├── shared/
-│   │   ├── api-types/           # Shared TypeScript Types (generated)
-│   │   └── ui/                  # Shared Angular Components
-│   └── ui/                      # Spartan UI Component Library
-└── tools/
-```
+| App / Library | Description | Port |
+|---|---|---|
+| `apps/admin-dashboard` | Angular dashboard for reviewing company registrations | 4200 |
+| `apps/company-dashboard` | Angular dashboard for companies to manage job postings | 4201 |
+| `apps/api` | .NET 10 REST API with PostgreSQL | 5252 |
+| `apps/ml-service` | Python service for ML-assisted company verification | 8000 |
+| `libs/shared/api-types` | Generated TypeScript types from the OpenAPI spec | — |
+| `libs/shared/ui` | Shared Angular components (login, etc.) | — |
+| `libs/ui/*` | Spartan UI component library | — |
 
 ## 🚀 Quick Start
 
@@ -84,31 +81,11 @@ Copy `apps/api/appsettings.json` values into `apps/api/appsettings.Development.j
 }
 ```
 
-## Generate a library
-
-```sh
-npx nx g @nx/js:lib packages/pkg1 --publishable --importPath=@my-org/pkg1
-```
-
-## Run tasks
-
-```sh
-npx nx <target> <project-name>
-```
-
-[More about running tasks in the docs »](https://nx.dev/features/run-tasks?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-
 ## Keep TypeScript project references up to date
 
 ```sh
 npx nx sync
 ```
-
-## Useful links
-
-- [Nx Documentation](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
-- [Spartan UI](https://www.spartan.ng/)
 
 ## Roadmap
 
