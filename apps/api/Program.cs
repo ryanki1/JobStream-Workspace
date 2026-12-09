@@ -174,8 +174,10 @@ builder.Services.AddAuthentication(options =>
     options.SignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
     // Google OAuth Credentials (aus appsettings.json oder User Secrets)
     options.ClientId = Environment.GetEnvironmentVariable("ClientId")
+        ?? builder.Configuration["Authentication:Google:ClientId"]
         ?? throw new InvalidOperationException("Google ClientId not configured");
     options.ClientSecret = Environment.GetEnvironmentVariable("ClientSecret")
+        ?? builder.Configuration["Authentication:Google:ClientSecret"]
         ?? throw new InvalidOperationException("Google ClientSecret not configured");
 
     // Callback-Pfad explizit setzen (Standard ist /signin-google)
@@ -204,7 +206,7 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AngularApp", policy =>
     {
-        policy.WithOrigins("http://localhost:4200", "http://localhost:4201")
+        policy.WithOrigins("http://localhost:4200", "http://localhost:4201", "http://localhost:4202")
               .AllowAnyHeader()
               .AllowAnyMethod()
               .AllowCredentials()
@@ -336,69 +338,16 @@ app.Run();
 // Helper method to ensure database and user exist
 static void EnsureDatabaseExists(string connectionString)
 {
-    var builder = new NpgsqlConnectionStringBuilder(connectionString);
-    var databaseName = builder.Database;
-    var username = builder.Username;
-    var password = builder.Password;
-
-    // Connect to 'postgres' database using the default postgres user
-    var postgresBuilder = new NpgsqlConnectionStringBuilder
-    {
-        Host = builder.Host,
-        Port = builder.Port,
-        Database = "postgres",
-        Username = Environment.GetEnvironmentVariable("PGUSER") ?? Environment.UserName, // Use current OS user
-        // No password for local development (trust authentication)
-    };
-
     try
     {
-        using var connection = new NpgsqlConnection(postgresBuilder.ToString());
+        using var connection = new NpgsqlConnection(connectionString);
         connection.Open();
-
-        // Check if user exists
-        using var checkUserCmd = new NpgsqlCommand($"SELECT 1 FROM pg_roles WHERE rolname = '{username}'", connection);
-        var userExists = checkUserCmd.ExecuteScalar() != null;
-
-        if (!userExists)
-        {
-            Console.WriteLine($"User '{username}' does not exist. Creating...");
-
-            // Create the user
-            using var createUserCmd = new NpgsqlCommand($"CREATE USER {username} WITH PASSWORD '{password}'", connection);
-            createUserCmd.ExecuteNonQuery();
-
-            Console.WriteLine($"User '{username}' created successfully.");
-        }
-        else
-        {
-            Console.WriteLine($"User '{username}' already exists.");
-        }
-
-        // Check if database exists
-        using var checkDbCmd = new NpgsqlCommand($"SELECT 1 FROM pg_database WHERE datname = '{databaseName}'", connection);
-        var dbExists = checkDbCmd.ExecuteScalar() != null;
-
-        if (!dbExists)
-        {
-            Console.WriteLine($"Database '{databaseName}' does not exist. Creating...");
-
-            // Create the database
-            using var createDbCmd = new NpgsqlCommand($"CREATE DATABASE {databaseName} OWNER {username}", connection);
-            createDbCmd.ExecuteNonQuery();
-
-            Console.WriteLine($"Database '{databaseName}' created successfully.");
-        }
-        else
-        {
-            Console.WriteLine($"Database '{databaseName}' already exists.");
-        }
+        Console.WriteLine("Database connection successful.");
     }
     catch (Exception ex)
     {
-        Console.WriteLine($"Error ensuring database exists: {ex.Message}");
-        Console.WriteLine($"Note: Make sure PostgreSQL is running and your current user has access.");
-        Console.WriteLine($"You can grant access with: CREATE USER {Environment.UserName} SUPERUSER;");
+        Console.WriteLine($"Error connecting to database: {ex.Message}");
+        Console.WriteLine("Make sure PostgreSQL is running and the connection string is correct.");
         throw;
     }
 }

@@ -30,7 +30,7 @@ public class AuthCandidateController : ControllerBase
         var properties = new AuthenticationProperties
         {
             // Nach erfolgreichem Login: Redirect zurück zum Frontend
-            RedirectUri = "http://localhost:4200/auth/success"
+            RedirectUri = "http://localhost:4202/company/job-list"
         };
 
         return Challenge(properties, GoogleDefaults.AuthenticationScheme);
