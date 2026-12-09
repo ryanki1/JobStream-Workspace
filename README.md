@@ -109,3 +109,29 @@ npx nx sync
 - [Nx Documentation](https://nx.dev/nx-api/js?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 - [Nx on CI](https://nx.dev/ci/intro/ci-with-nx?utm_source=nx_project&utm_medium=readme&utm_campaign=nx_projects)
 - [Spartan UI](https://www.spartan.ng/)
+
+## Roadmap
+
+Status: ✅ done (tested) · 🧪 implemented, testing pending · ⏳ planned
+
+### Next milestone: Company Portal & Job Postings
+
+| Feature | Status |
+|---|---|
+| Approved companies receive credentials automatically | ⏳ |
+| Company login with forced password change on first login | ⏳ |
+| Company dashboard with statistics | ⏳ |
+| Create, edit and publish job postings | 🧪 |
+| Manage job status (draft, active, paused, closed) | 🧪 |
+| Job list with filtering and pagination | 🧪 |
+| Real SMTP email delivery (replacing the mock service) | ⏳ |
+| JWT security hardening | ⏳ |
+| End-to-end workflow covered by Playwright tests | ⏳ |
+
+### Later
+
+- Freelancer profiles and job applications
+- Public job board with search and filtering
+- ML-based job recommendations
+
+Detailed sprint planning: [SPRINT-5.md](SPRINT-5.md)
