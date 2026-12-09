@@ -14,6 +14,87 @@
     },
     {
       "path": "./apps/company-dashboard"
+    },
+    {
+      "path": "./libs/ui/dropdown-menu"
+    },
+    {
+      "path": "./libs/ui/autocomplete"
+    },
+    {
+      "path": "./libs/ui/input-group"
+    },
+    {
+      "path": "./libs/ui/accordion"
+    },
+    {
+      "path": "./libs/ui/separator"
+    },
+    {
+      "path": "./libs/ui/checkbox"
+    },
+    {
+      "path": "./libs/ui/progress"
+    },
+    {
+      "path": "./libs/ui/skeleton"
+    },
+    {
+      "path": "./libs/ui/textarea"
+    },
+    {
+      "path": "./libs/ui/popover"
+    },
+    {
+      "path": "./libs/ui/sidebar"
+    },
+    {
+      "path": "./libs/ui/spinner"
+    },
+    {
+      "path": "./libs/ui/tooltip"
+    },
+    {
+      "path": "./libs/ui/button"
+    },
+    {
+      "path": "./libs/ui/dialog"
+    },
+    {
+      "path": "./libs/ui/select"
+    },
+    {
+      "path": "./libs/ui/slider"
+    },
+    {
+      "path": "./libs/ui/alert"
+    },
+    {
+      "path": "./libs/ui/badge"
+    },
+    {
+      "path": "./libs/ui/input"
+    },
+    {
+      "path": "./libs/ui/label"
+    },
+    {
+      "path": "./libs/ui/sheet"
+    },
+    {
+      "path": "./libs/ui/table"
+    },
+    {
+      "path": "./libs/ui/utils"
+    },
+    {
+      "path": "./libs/ui/card"
+    },
+    {
+      "path": "./libs/ui/icon"
+    },
+    {
+      "path": "./libs/ui/tabs"
     }
   ]
 }

@@ -20,7 +20,11 @@
     "src/**/*.test.ts"
   ],
   "include": ["src/**/*.ts"],
-  "references": [],
+  "references": [
+    {
+      "path": "../api-types/tsconfig.lib.json"
+    }
+  ],
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,
     "strictInjectionParameters": true,

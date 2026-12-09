@@ -18,6 +18,15 @@
   ],
   "references": [
     {
+      "path": "../../libs/ui/button/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/ui/badge/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/ui/accordion/tsconfig.lib.json"
+    },
+    {
       "path": "../../libs/shared/api-types/tsconfig.lib.json"
     },
     {
