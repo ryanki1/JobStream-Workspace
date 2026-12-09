@@ -1,6 +1,6 @@
 # JobStream Workspace
 
-JobStream is a platform that connects companies with freelancers. Companies register, post job listings, and hire vetted freelancers. An admin team reviews company registrations using an ML-assisted verification process before granting access. Freelancers can browse and apply for jobs through a public job board.
+JobStream is a platform that connects companies with freelancers. Companies register, post job listings, and hire vetted freelancers. An admin team reviews company registrations using an ML-assisted verification process before granting access. Freelancers will be able to browse and apply for jobs through a public job board (see Roadmap).
 
 **Nx Monorepo** with Angular Frontend, .NET 10 API and Python ML Service.
 
